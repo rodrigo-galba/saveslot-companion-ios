@@ -1,24 +1,26 @@
 # SaveSlot Companion (iOS)
 
-Cliente móvel nativo em **Capacitor (iOS)** focado exclusivamente na **Sessão de Jogo** do SaveSlot, conectando-se ao seu próprio servidor SaveSlot via HTTPS.
+Native **Capacitor (iOS)** mobile client focused exclusively on active **Gaming Sessions** in SaveSlot, connecting to your own SaveSlot server over HTTPS.
 
-## Recursos (v1)
-- **Tela sempre acesa (`KeepAwake`):** evita que o iPhone bloqueie durante a sessão ativa e a leitura de respostas em áudio.
-- **Microfone nativo (`VoiceRecorder` / `AVAudioSession`):** gravação de voz estável sem os travamentos do Safari após o aparelho entrar em repouso.
-- **Push-to-Talk para uma mão:** botão grande no polegar com feedback tátil (`Haptics`) + botão rápido para interromper a fala.
-- **Leitura automática via Piper TTS** com seletor de voz e velocidade.
-- **Ciclo completo da sessão:** retomar sessão ativa, iniciar nova sessão (com Modo Guiado e meta de tempo), cronômetro ao vivo, pausar/retomar, histórico recente do chat e encerramento com resumo IA salvo na timeline.
+## Features (v1)
+- **Always-on screen (`KeepAwake`):** prevents the iPhone from locking during an active session and audio playback.
+- **Native microphone (`VoiceRecorder` / `AVAudioSession`):** reliable voice capture without Safari audio dropouts after screen sleep.
+- **One-handed Push-to-Talk:** large thumb button with haptic feedback (`Haptics`) plus a quick stop button to interrupt speech.
+- **Automatic Piper TTS playback** with voice and speed controls.
+- **Full session lifecycle:** resume active session, start a new session (with Guided Mode and time goal), live timer, pause/resume, recent chat history, and session wrap-up with an AI summary saved to your timeline.
 
-## Segurança e Privacidade
-Este repositório contém **apenas o cliente fino**:
-- Nenhuma URL de servidor, credencial, token ou dado de jogo é armazenado no código ou nos binários.
-- Na primeira abertura, você informa a URL do seu servidor SaveSlot e faz login normalmente.
+## Security & Privacy
+This repository contains **only the thin mobile client**:
+- No server URLs, credentials, tokens, or personal game data are stored in the source code or build artifacts.
+- On first launch, you enter your own SaveSlot server URL and sign in normally.
 
-## Como gerar o `.ipa` grátis no GitHub Actions (sem Mac)
-1. Publique esta pasta em um **repositório público** no GitHub.
-2. Abra a aba **Actions → Build iOS Companion (.ipa) → Run workflow** (ou crie uma tag `ios-v0.1.0`).
-3. O runner `macos-latest` compila o projeto com Xcode e gera o artefato `SaveSlot-Companion-iOS-unsigned.ipa` junto com o checksum `SHA-1`.
+## Building the `.ipa` on GitHub Actions (no Mac required)
+1. Open the **Actions → Build iOS Companion (.ipa) → Run workflow** tab (or push an `ios-v*` tag such as `ios-v0.1.0`).
+2. The `macos-latest` runner compiles the project with Xcode and produces `SaveSlot-Companion-iOS-unsigned.ipa` along with its `SHA-1` checksum.
 
-## Como instalar no iPhone (sem conta Apple Developer)
-- **SideStore (recomendado):** instale o `.ipa` direto no iPhone e renove a assinatura de 7 dias pelo Wi-Fi.
-- **Sideloadly:** instale o `.ipa` via cabo USB usando seu Apple ID gratuito.
+## Installing on iPhone (without an Apple Developer account)
+- **SideStore (recommended):** install the `.ipa` directly on your iPhone and refresh the 7-day signature over Wi-Fi.
+- **Sideloadly:** install the `.ipa` over USB using a free Apple ID.
+
+## License
+All rights reserved. See [LICENSE](LICENSE) for details.
