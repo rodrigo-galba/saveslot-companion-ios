@@ -1,0 +1,32 @@
+# Secrets, certificates & signing (NEVER commit to a public repo)
+*.p12
+*.pem
+*.cer
+*.key
+*.mobileprovision
+*.keystore
+*.jks
+AuthKey_*.p8
+ExportOptions.plist
+.env
+.env.*
+!.env.example
+local.properties
+server-config.local.json
+
+# Build outputs & binaries
+*.ipa
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+build/
+dist/
+ios/App/build/
+ios/DerivedData/
+
+# Dependencies & caches
+node_modules/
+ios/App/Pods/
+ios/App/Podfile.lock
+.DS_Store
+*.log

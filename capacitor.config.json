@@ -1,0 +1,14 @@
+{
+  "appId": "app.saveslot.companion",
+  "appName": "SaveSlot Companion",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false
+  },
+  "server": {
+    "iosScheme": "capacitor",
+    "androidScheme": "https"
+  }
+}

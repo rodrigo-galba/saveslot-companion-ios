@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SaveSlot Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" id="awake-dot" title="Tela sempre acesa"></span>
+      <span>SaveSlot</span>
+      <span class="brand-tag">iOS</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="cfg-btn" class="icon-btn" type="button" title="Configurações de áudio" hidden>⚙</button>
+      <button id="logout-btn" class="icon-btn" type="button" title="Sair" hidden>⎋</button>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- 1. LOGIN -->
+    <section id="view-login" class="view card">
+      <h1>Conectar ao SaveSlot</h1>
+      <p class="muted">Informe o endereço do seu servidor SaveSlot e entre com sua conta.</p>
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Servidor SaveSlot (HTTPS)</span>
+          <input id="server-url" type="url" inputmode="url" autocapitalize="none" autocorrect="off" required placeholder="https://seu-servidor.exemplo" />
+        </label>
+        <label class="field">
+          <span>Usuário</span>
+          <input id="login-user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" required />
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input id="login-pass" type="password" autocomplete="current-password" required />
+        </label>
+        <p id="login-err" class="err" hidden></p>
+        <button id="login-submit" class="btn btn-primary btn-lg" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- 2. SELEÇÃO DE JOGO / SESSÃO -->
+    <section id="view-pick" class="view stack" hidden>
+      <div id="active-sess-card" class="card accent-card" hidden>
+        <div class="row-between">
+          <div class="min-w0">
+            <span class="pill">Sessão em andamento</span>
+            <h2 id="active-sess-title" class="truncate"></h2>
+            <p id="active-sess-meta" class="muted small"></p>
+          </div>
+          <button id="resume-active-btn" class="btn btn-primary" type="button">Entrar</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <h2>Iniciar sessão</h2>
+          <button id="refresh-games-btn" class="btn btn-ghost btn-sm" type="button">Atualizar</button>
+        </div>
+        <div id="games-list" class="games-list"></div>
+
+        <form id="start-session-form" class="stack start-box" hidden>
+          <div class="row-between">
+            <strong id="pick-game-name"></strong>
+            <button id="cancel-start-btn" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+          </div>
+          <label class="field">
+            <span>Onde você vai começar? (opcional)</span>
+            <input id="start-checkpoint" type="text" placeholder="Ex.: Antes do chefe da fase 2" />
+          </label>
+          <div class="row-two">
+            <label class="field">
+              <span>Meta (min)</span>
+              <input id="start-target" type="number" min="5" max="480" inputmode="numeric" placeholder="30" />
+            </label>
+            <label class="check-field">
+              <input id="start-guided" type="checkbox" />
+              <span>Modo Guiado</span>
+            </label>
+          </div>
+          <button id="confirm-start-btn" class="btn btn-primary btn-lg" type="submit">Iniciar sessão</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. SESSÃO ATIVA -->
+    <section id="view-session" class="view session-view" hidden>
+      <div class="sess-header">
+        <div class="sess-info">
+          <span class="live-dot" id="sess-dot"></span>
+          <div class="min-w0">
+            <strong id="sess-game-title" class="truncate"></strong>
+            <div id="sess-timer-line" class="muted small">00:00:00</div>
+          </div>
+        </div>
+        <div class="sess-header-actions">
+          <button id="pause-sess-btn" class="btn btn-ghost btn-sm" type="button">⏸ Pausar</button>
+          <button id="open-finish-btn" class="btn btn-danger btn-sm" type="button">Encerrar</button>
+        </div>
+      </div>
+
+      <!-- Painel rápido de áudio -->
+      <div id="cfg-drawer" class="card stack cfg-drawer" hidden>
+        <div class="row-between">
+          <strong>Áudio e tela</strong>
+          <button id="cfg-close-btn" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+        </div>
+        <label class="field">
+          <span>Voz de resposta (Piper)</span>
+          <select id="cfg-voice"></select>
+        </label>
+        <label class="field">
+          <span>Velocidade da fala</span>
+          <select id="cfg-speed">
+            <option value="0.95">0.95x</option>
+            <option value="1.05" selected>1.05x (padrão)</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.25">1.25x</option>
+          </select>
+        </label>
+        <label class="check-field">
+          <input id="cfg-autoread" type="checkbox" checked />
+          <span>Ler respostas automaticamente em voz alta</span>
+        </label>
+        <label class="check-field">
+          <input id="cfg-keepawake" type="checkbox" checked />
+          <span>Manter tela sempre acesa durante a sessão</span>
+        </label>
+      </div>
+
+      <!-- Navegação rápida do chat -->
+      <div class="chat-nav">
+        <button id="chat-prev-btn" class="btn btn-ghost btn-xs" type="button">▲ Anterior</button>
+        <span id="chat-counter" class="muted small">0 msgs</span>
+        <button id="chat-next-btn" class="btn btn-ghost btn-xs" type="button">▼ Última</button>
+      </div>
+
+      <!-- Log do chat -->
+      <div id="chat-log" class="chat-log"></div>
+
+      <!-- Campo de texto recolhível -->
+      <form id="chat-form" class="chat-form" hidden>
+        <input id="chat-input" type="text" placeholder="Digite sua pergunta..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+
+      <!-- Barra inferior para o polegar -->
+      <div class="ptt-dock">
+        <div id="ptt-status" class="ptt-status muted small">Pronto para ouvir</div>
+        <div class="ptt-controls">
+          <button id="toggle-text-btn" class="btn btn-ghost dock-side-btn" type="button" title="Digitar mensagem">⌨</button>
+          <button id="ptt-btn" class="ptt-btn" type="button">
+            <span class="ptt-icon">🎙</span>
+            <span id="ptt-label">Toque para falar</span>
+          </button>
+          <button id="stop-tts-btn" class="btn btn-ghost dock-side-btn" type="button" title="Parar leitura">⏹</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL FINALIZAR SESSÃO -->
+    <div id="finish-modal" class="modal-backdrop" hidden>
+      <div class="modal card stack">
+        <h2>Encerrar sessão</h2>
+        <p id="finish-status" class="muted small">Gerando sugestão de resumo com o Copiloto...</p>
+        <form id="finish-form" class="stack">
+          <label class="field">
+            <span>Resumo para a timeline</span>
+            <textarea id="finish-note" rows="4" required></textarea>
+          </label>
+          <div class="row-two">
+            <label class="field">
+              <span>Tempo (min)</span>
+              <input id="finish-minutes" type="number" min="1" max="1440" inputmode="numeric" />
+            </label>
+            <label class="check-field">
+              <input id="finish-completed" type="checkbox" />
+              <span>Zerei o jogo!</span>
+            </label>
+          </div>
+          <div class="row-between modal-actions">
+            <button id="finish-discard" class="btn btn-ghost btn-sm" type="button">Descartar</button>
+            <div class="row-gap">
+              <button id="finish-cancel" class="btn btn-ghost btn-sm" type="button">Voltar</button>
+              <button id="finish-save" class="btn btn-primary" type="submit">Salvar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
