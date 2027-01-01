@@ -9,13 +9,13 @@
     "sync:ios": "npx cap sync ios && node scripts/patch-ios-plist.mjs"
   },
   "dependencies": {
-    "@capacitor-community/keep-awake": "^6.0.0",
+    "@capacitor-community/keep-awake": "^5.0.1",
     "@capacitor/app": "^6.0.1",
     "@capacitor/core": "^6.1.2",
     "@capacitor/haptics": "^6.0.1",
     "@capacitor/ios": "^6.1.2",
     "@capacitor/preferences": "^6.0.1",
-    "capacitor-voice-recorder": "^6.0.3"
+    "capacitor-voice-recorder": "6.0.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"
